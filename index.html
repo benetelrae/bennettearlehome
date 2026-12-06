@@ -487,6 +487,44 @@
       </div>
     </section>
 
+    <section id="writing" class="writing" aria-labelledby="writing-heading">
+      <div class="section-header">
+        <h2 id="writing-heading" class="section-title">Writing</h2>
+        <p class="section-subtitle">Latest from my blog, <a href="https://fiftyshadesofgrading.com/blog/" target="_blank" rel="noopener">Fifty Shades of Grading</a>.</p>
+      </div>
+      <ul class="writing__list" id="writingList"></ul>
+      <p class="writing__more">
+        <a href="https://fiftyshadesofgrading.com/blog/feed.xml" target="_blank" rel="noopener">RSS</a>
+      </p>
+    </section>
+    <script>
+      (async () => {
+        const list = document.getElementById("writingList");
+        try {
+          const xml = await (await fetch("https://fiftyshadesofgrading.com/blog/feed.xml")).text();
+          const doc = new DOMParser().parseFromString(xml, "application/xml");
+          const txt = s => new DOMParser().parseFromString(s, "text/html").body.textContent.trim();
+          const fmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" });
+          [...doc.querySelectorAll("entry")].slice(0, 3).forEach(e => {
+            const li = document.createElement("li");
+            li.className = "writing__item";
+            const a = document.createElement("a");
+            a.href = e.querySelector("link").getAttribute("href");
+            a.target = "_blank"; a.rel = "noopener";
+            const time = document.createElement("time");
+            time.textContent = fmt.format(new Date(e.querySelector("published").textContent));
+            const h = document.createElement("h3");
+            h.textContent = txt(e.querySelector("title").textContent);
+            const sum = e.querySelector("summary");
+            a.append(time, h);
+            if (sum) { const p = document.createElement("p"); p.textContent = txt(sum.textContent); a.append(p); }
+            li.append(a);
+            list.append(li);
+          });
+        } catch (_) { list.remove(); }
+      })();
+    </script>
+
     <!-- PROJECT GALLERY -->
     <section id="gallery" class="gallery" aria-labelledby="gallery-heading">
       <div class="section-header">
@@ -750,43 +788,6 @@
       </div>
     </section>
 
-    <section id="writing" class="writing" aria-labelledby="writing-heading">
-      <div class="section-header">
-        <h2 id="writing-heading" class="section-title">Writing</h2>
-        <p class="section-subtitle">Latest from my blog, <a href="https://fiftyshadesofgrading.com/blog/" target="_blank" rel="noopener">Fifty Shades of Grading</a>.</p>
-      </div>
-      <ul class="writing__list" id="writingList"></ul>
-      <p class="writing__more">
-        <a href="https://fiftyshadesofgrading.com/blog/feed.xml" target="_blank" rel="noopener">RSS</a>
-      </p>
-    </section>
-    <script>
-      (async () => {
-        const list = document.getElementById("writingList");
-        try {
-          const xml = await (await fetch("https://fiftyshadesofgrading.com/blog/feed.xml")).text();
-          const doc = new DOMParser().parseFromString(xml, "application/xml");
-          const txt = s => new DOMParser().parseFromString(s, "text/html").body.textContent.trim();
-          const fmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" });
-          [...doc.querySelectorAll("entry")].slice(0, 3).forEach(e => {
-            const li = document.createElement("li");
-            li.className = "writing__item";
-            const a = document.createElement("a");
-            a.href = e.querySelector("link").getAttribute("href");
-            a.target = "_blank"; a.rel = "noopener";
-            const time = document.createElement("time");
-            time.textContent = fmt.format(new Date(e.querySelector("published").textContent));
-            const h = document.createElement("h3");
-            h.textContent = txt(e.querySelector("title").textContent);
-            const sum = e.querySelector("summary");
-            a.append(time, h);
-            if (sum) { const p = document.createElement("p"); p.textContent = txt(sum.textContent); a.append(p); }
-            li.append(a);
-            list.append(li);
-          });
-        } catch (_) { list.remove(); }
-      })();
-    </script>
   </main>
 
   <footer class="site-footer" role="contentinfo">
