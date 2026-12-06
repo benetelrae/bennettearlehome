@@ -645,3 +645,10 @@ ul[role="list"] { list-style: none; }
 .writing__item p { margin: 0; font-size: var(--text-sm); line-height: 1.6; color: var(--color-text-muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .writing__more { display: flex; justify-content: center; gap: var(--space-6); margin-top: var(--space-6); font-size: var(--text-sm); }
 @media (max-width: 900px) { .writing__list { grid-template-columns: 1fr; } }
+
+:root { --band: #142035; --band-card: #1c2a42; }
+.work, .writing, .gallery, .certs, .experience, .contact { position: relative; clip-path: inset(0 -100vmax); }
+.work, .gallery, .experience { background: var(--color-bg); box-shadow: 0 0 0 100vmax var(--color-bg); }
+.writing, .certs, .contact { background: var(--band); box-shadow: 0 0 0 100vmax var(--band); }
+.writing { padding: var(--space-24) var(--space-6); }
+.writing .writing__item a, .certs .cert-pill { background: var(--band-card); border-color: var(--color-border-light); }
